@@ -1,4 +1,4 @@
-# study-nest-fastify-adapter
+# nest-fastify-adapter
 
 > A high-throughput NestJS 9 microservice configured with FastifyAdapter and Pino logger for low-overhead HTTP request execution.
 
@@ -8,13 +8,13 @@
 
 ## 📌 Architecture & Overview
 
-`nest-fastify` is an architectural proof-of-concept demonstrating how to replace NestJS's default Express HTTP engine with Fastify via `@nestjs/platform-fastify`. By substituting Express with Fastify's schema-compiled serializer and event loop optimizations, the service achieves significantly lower latency and up to two times higher request-per-second throughput under heavy concurrent workloads.
+`nest-fastify-adapter` is an architectural proof-of-concept demonstrating how to replace NestJS's default Express HTTP engine with Fastify via `@nestjs/platform-fastify`. By substituting Express with Fastify's schema-compiled serializer and event loop optimizations, the service achieves significantly lower latency and up to two times higher request-per-second throughput under heavy concurrent workloads.
 
 The application configures Fastify's native logger (`new FastifyAdapter({ logger: true })`) and binds to all network interfaces (`0.0.0.0`) to facilitate Docker containerization and Kubernetes cluster ingress routing.
 
 ```
                               +-----------------------------------------------+
-                              |                 nest-fastify                  |
+                              |             nest-fastify-adapter              |
                               |                 (Port: 3000)                  |
                               |                                               |
 [ HTTP Client / Ingress ]     |  +--------------------+                       |
